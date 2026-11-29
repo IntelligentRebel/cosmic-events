@@ -84,7 +84,7 @@
  "À la place de la Lune": {
   "at": [
    "app.js:20",
-   "ev_size.js:185"
+   "ev_size.js:213"
   ]
  },
  "Une explosion nucléaire, à votre distance": {
@@ -1850,8 +1850,8 @@
  "Depuis l’espace": {
   "at": [
    "ev_moon.js:50",
-   "ev_size.js:188",
-   "ev_size.js:197"
+   "ev_size.js:216",
+   "ev_size.js:225"
   ]
  },
  "Cent ans après l’impact": {
@@ -1999,7 +1999,7 @@
   "at": [
    "ev_moon.js:69",
    "ev_saturn.js:15",
-   "ev_size.js:199"
+   "ev_size.js:227"
   ]
  },
  "Orbite actuelle de la Lune": {
@@ -3149,7 +3149,8 @@
  "Titan": {
   "at": [
    "ev_saturn.js:17",
-   "ev_size.js:38"
+   "ev_size.js:38",
+   "ev_size.js:73"
   ]
  },
  "Un visiteur invisible": {
@@ -3484,7 +3485,8 @@
  },
  "Ganymède": {
   "at": [
-   "ev_size.js:35"
+   "ev_size.js:35",
+   "ev_size.js:74"
   ]
  },
  "Ganymède, le plus gros satellite du système solaire, est plus large que Mercure. Une fois et demie la Lune dans le ciel, plus claire, avec des bandes de glace striées entre des terrains sombres plus anciens.": {
@@ -3519,7 +3521,8 @@
  },
  "Io": {
   "at": [
-   "ev_size.js:44"
+   "ev_size.js:44",
+   "ev_size.js:74"
   ]
  },
  "Io a presque exactement la taille de la Lune. Mais c’est le monde le plus volcanique du système solaire : plus de 400 volcans actifs, des panaches de soufre jusqu’à 400 km de haut.": {
@@ -3549,7 +3552,8 @@
  },
  "Europe": {
   "at": [
-   "ev_size.js:50"
+   "ev_size.js:50",
+   "ev_size.js:74"
   ]
  },
  "Europe, un peu plus petite que la Lune, est couverte d’une croûte de glace parmi les plus lisses du système solaire, rayée de longues fissures brun-rouge.": {
@@ -3637,186 +3641,297 @@
    "ev_size.js:67"
   ]
  },
+ "Mimas": {
+  "at": [
+   "ev_size.js:72"
+  ]
+ },
+ "Encelade": {
+  "at": [
+   "ev_size.js:72"
+  ]
+ },
+ "Téthys": {
+  "at": [
+   "ev_size.js:72"
+  ]
+ },
+ "Dioné": {
+  "at": [
+   "ev_size.js:73"
+  ]
+ },
+ "Rhéa": {
+  "at": [
+   "ev_size.js:73"
+  ]
+ },
+ "Japet": {
+  "at": [
+   "ev_size.js:73"
+  ]
+ },
+ "Callisto": {
+  "at": [
+   "ev_size.js:74"
+  ]
+ },
+ "Miranda": {
+  "at": [
+   "ev_size.js:75"
+  ]
+ },
+ "Ariel": {
+  "at": [
+   "ev_size.js:75"
+  ]
+ },
+ "Umbriel": {
+  "at": [
+   "ev_size.js:75"
+  ]
+ },
+ "Titania": {
+  "at": [
+   "ev_size.js:76"
+  ]
+ },
+ "Obéron": {
+  "at": [
+   "ev_size.js:76"
+  ]
+ },
+ "Triton": {
+  "at": [
+   "ev_size.js:77"
+  ]
+ },
+ "La Terre serait elle-même l’une des lunes de Saturne, entre les orbites de Dioné et de Rhéa. Téthys, Dioné et Rhéa, larges de 1 000 à 1 500 km, passeraient à 130 000 à 210 000 km de nous : chacune aussi grande que la Lune dans le ciel, et elles font le tour de Saturne en deux à quatre jours et demi. En vrai, la Terre et Dioné, presque sur la même orbite, finiraient sans doute par se percuter ou se repousser.": {
+  "at": [
+   "ev_size.js:207"
+  ]
+ },
+ "La Terre se retrouverait juste à l’intérieur de l’orbite d’Io. Tous les deux jours environ, Io passerait à 43 000 km de nous : un disque jaune et orange presque dix fois plus large que la Lune, qui traverse le ciel en quelques heures. Europe paraîtrait un peu plus grande que la Lune, Ganymède un peu plus petite, Callisto bien plus petite.": {
+  "at": [
+   "ev_size.js:208"
+  ]
+ },
+ "Vu d’ici, les orbites de ses satellites sont très inclinées par rapport à la Terre : aucun ne s’approche à moins de 300 000 km. Ariel, Umbriel, Titania et Obéron resteraient de petits disques, de l’ordre d’un tiers de la Lune.": {
+  "at": [
+   "ev_size.js:209"
+  ]
+ },
+ "Triton tourne à l’envers, contre le sens de rotation de Neptune : c’est probablement un objet capturé, venu de la ceinture de Kuiper. Son orbite passe juste à l’intérieur de celle de la Terre ici : selon son orientation, il pourrait frôler la Terre à 100 000 km tous les six jours, trois fois plus large que la Lune.": {
+  "at": [
+   "ev_size.js:210"
+  ]
+ },
  "Ce qui arriverait vraiment": {
   "at": [
-   "ev_size.js:183"
+   "ev_size.js:211"
+  ]
+ },
+ "Les satellites": {
+  "at": [
+   "ev_size.js:211"
   ]
  },
  "À la place de la Lune · la vraie taille des mondes": {
   "at": [
-   "ev_size.js:185"
+   "ev_size.js:213"
   ]
  },
  "Saturne, Jupiter, une naine rouge ou un trou noir, posés à 384 400 km": {
   "at": [
-   "ev_size.js:185"
+   "ev_size.js:213"
   ]
  },
  "Et si, à la place de la Lune, on mettait Saturne ? Ou Jupiter, Mars, une naine rouge, un trou noir ? Choisissez l’astre dans les réglages : chacun est posé à 384 400 km, la distance de la Lune, à sa vraie taille. Regardez-le se lever au-dessus de la ville.": {
   "at": [
-   "ev_size.js:186"
+   "ev_size.js:214"
   ]
  },
  "Tailles, masses, albédos et luminosités sont les valeurs publiées ; la brillance, les marées et la période de révolution en sont calculées. La scène garde la course de la Lune dans le ciel : en réalité, la plupart de ces astres feraient tourner la Terre autour d’eux. Cartes de Jupiter, Neptune, Mars, Io, Europe, Ganymède, Pluton et Charon, photographies de la Terre et de la Lune : NASA. Saturne, Uranus, Vénus, Mercure, Titan et les étoiles sont dessinés d’après les images connues. La ville, la mer et le ciel sont une mise en scène.": {
   "at": [
-   "ev_size.js:187"
+   "ev_size.js:215"
   ]
  },
  "Astre": {
   "at": [
-   "ev_size.js:189"
+   "ev_size.js:217"
   ]
  },
  "Phase": {
   "at": [
-   "ev_size.js:190"
+   "ev_size.js:218"
   ]
  },
  "Pleine (lever au coucher du Soleil)": {
   "at": [
-   "ev_size.js:190"
+   "ev_size.js:218"
   ]
  },
  "Gibbeuse (lever l’après-midi)": {
   "at": [
-   "ev_size.js:190"
+   "ev_size.js:218"
   ]
  },
  "Premier quartier (lever à midi)": {
   "at": [
-   "ev_size.js:190"
+   "ev_size.js:218"
   ]
  },
  "Croissant (lever le matin)": {
   "at": [
-   "ev_size.js:190"
+   "ev_size.js:218"
   ]
  },
  "Contour de la vraie Lune": {
   "at": [
-   "ev_size.js:191"
+   "ev_size.js:219"
+  ]
+ },
+ "Satellites": {
+  "at": [
+   "ev_size.js:219"
   ]
  },
  "Le lever": {
   "at": [
-   "ev_size.js:195"
+   "ev_size.js:223"
   ]
  },
  "Au-dessus de la ville": {
   "at": [
-   "ev_size.js:195"
+   "ev_size.js:223"
   ]
  },
  "En gros plan": {
   "at": [
-   "ev_size.js:196"
+   "ev_size.js:224"
   ]
  },
  "Au plus haut": {
   "at": [
-   "ev_size.js:196"
+   "ev_size.js:224"
+  ]
+ },
+ "Un satellite au plus près": {
+  "at": [
+   "ev_size.js:225"
   ]
  },
  "Le coucher": {
   "at": [
-   "ev_size.js:197"
+   "ev_size.js:225"
+  ]
+ },
+ "Satellite": {
+  "at": [
+   "ev_size.js:227"
   ]
  },
  "Heure locale : {0} h {1}": {
   "at": [
-   "ev_size.js:203"
+   "ev_size.js:231"
   ],
   "args": "hh, String(mm).padStart(2, '0')"
  },
  "{0} : {1}° au-dessus de l’horizon": {
   "at": [
-   "ev_size.js:203"
+   "ev_size.js:231"
   ],
   "args": "O.name, fr(alt, 0)"
  },
  "{0} : sous l’horizon": {
   "at": [
-   "ev_size.js:203"
+   "ev_size.js:231"
   ],
   "args": "O.name"
  },
  "{0} : <b>{1} km</b> de diamètre, à 384 400 km comme la Lune": {
   "at": [
-   "ev_size.js:207"
+   "ev_size.js:235"
   ],
   "args": "O.name, fr(Math.round(2 * O.R), 0)"
  },
  "Anneau d’Einstein : <b>{0}°</b>, {1} fois la largeur de la Lune · ombre : {2} minute d’arc": {
   "at": [
-   "ev_size.js:208"
+   "ev_size.js:236"
   ],
   "args": "fr(e, 2), fr(e / 0.518, 1), fr(2 * 2.598 * O.R / D / DEG * 60, 1)"
  },
  "Dans le ciel : <b>{0}°</b>, {1} fois la largeur de la Lune": {
   "at": [
-   "ev_size.js:209"
+   "ev_size.js:237"
   ],
   "args": "fr(ang, ang < 2 ? 2 : 1), fr(rat, rat < 3 ? 2 : 1)"
  },
  "anneaux : {0}°": {
   "at": [
-   "ev_size.js:209"
+   "ev_size.js:237"
   ],
   "args": "fr(2 * Math.atan(O.rOut / D) / DEG, 0)"
  },
  "Énergie reçue : <b>{0} fois</b> celle du Soleil · la Terre monterait vers {1} °C": {
   "at": [
-   "ev_size.js:210"
+   "ev_size.js:238"
   ],
   "args": "fr(F, F < 10 ? 1 : 0), fr(Math.round(Tc / 10) * 10, 0)"
  },
  "comme la pleine Lune": {
   "at": [
-   "ev_size.js:212"
+   "ev_size.js:240"
   ]
  },
  "de quoi lire un gros titre": {
   "at": [
-   "ev_size.js:212"
+   "ev_size.js:240"
   ]
  },
  "assez pour lire": {
   "at": [
-   "ev_size.js:212"
+   "ev_size.js:240"
   ]
  },
  "un salon éclairé": {
   "at": [
-   "ev_size.js:212"
+   "ev_size.js:240"
   ]
  },
  "un jour très couvert": {
   "at": [
-   "ev_size.js:212"
+   "ev_size.js:240"
   ]
  },
  "Pleine : <b>{0} fois</b> la pleine Lune, environ {1} lux, {2}": {
   "at": [
-   "ev_size.js:213"
+   "ev_size.js:241"
   ],
   "args": "fr(b, b < 10 ? 1 : 0), fr(lux, lux < 10 ? 1 : 0), cmp"
  },
  "Marées : <b>{0} fois</b> celles de la Lune · un tour l’un autour de l’autre : {1}": {
   "at": [
-   "ev_size.js:215"
+   "ev_size.js:243"
   ],
   "args": "tide < 10 ? fr(tide, tide < 1 ? 2 : 1) : tide < 1e6 ? fr(sg(tide), 0) : TF('{0} millions', [fr(sg(tide) / 1e6, 0)]), fmtDur(P)"
  },
  "{0} millions": {
   "at": [
-   "ev_size.js:215"
+   "ev_size.js:243"
   ],
   "args": "fr(sg(tide) / 1e6, 0)"
  },
  "<b>la marée disloquerait la Terre</b>": {
   "at": [
-   "ev_size.js:216"
+   "ev_size.js:244"
   ]
+ },
+ "Satellite le plus proche : <b>{0}</b>, à {1} · {2}° dans le ciel, {3} fois la Lune": {
+  "at": [
+   "ev_size.js:245"
+  ],
+  "args": "near.n, fmtDist(near.d), fr(near.ang, near.ang < 1 ? 2 : 1), fr(near.ang / 0.518, 1)"
  },
  "Shoemaker-Levy 9 · la comète contre Jupiter": {
   "at": [

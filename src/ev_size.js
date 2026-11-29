@@ -14,7 +14,7 @@ const OBJ = [
   { id: 'saturn', name: T('Saturne'), R: 60268, f: 0.902, M: 5.683e26, alb: 0.499, mode: 1, ring: 1, rOut: 136775, open: 20, gain: 1.05,
     desc: T('Saturne mesure 120 500 km d’un bord à l’autre, 35 fois la Lune. À sa place, elle couvre 18° du ciel, et ses anneaux près de 40° : deux mains ouvertes à bout de bras. Les anneaux, des milliards de morceaux de glace, projettent leur ombre sur la planète.'),
     fate: T('Saturne pèse 95 fois la Terre : c’est la Terre qui tournerait autour d’elle, en 2,8 jours. Ses marées vaudraient 7 700 fois celles de la Lune. Et une nuit de pleine phase serait aussi claire qu’un jour très couvert.') },
-  { id: 'jupiter', name: T('Jupiter'), R: 71492, f: 0.935, M: 1.898e27, alb: 0.538, mode: 0, map: 'jupiter', spin: 9.925, gain: 1.25,
+  { id: 'jupiter', name: T('Jupiter'), R: 71492, f: 0.935, M: 1.898e27, alb: 0.538, mode: 0, map: 'jupiter', spin: 9.925, gain: 1.25, open: 3,
     desc: T('Jupiter : 143 000 km de diamètre, onze fois la Terre, 41 fois la Lune. Il couvre 21° du ciel. Ses bandes et la Grande Tache rouge, plus large que la Terre, défilent sous vos yeux : il fait un tour sur lui-même en moins de dix heures.'),
     fate: T('Avec 318 fois la masse de la Terre, il nous mettrait en orbite autour de lui : un tour en un jour et demi. Ses marées vaudraient 26 000 fois celles de la Lune, et une nuit de pleine phase serait plus claire qu’un jour couvert.') },
   { id: 'uranus', name: T('Uranus'), R: 25559, f: 0.977, M: 8.681e25, alb: 0.488, mode: 3, ring: 2, rOut: 51149, open: 58, gain: 1,
@@ -67,6 +67,15 @@ const OBJ = [
     fate: T('De jour, rien : le ciel bleu est partout pareil, sa déformation ne se voit pas. Mais la Terre n’y survivrait pas : la marée, 270 millions de fois celle de la Lune, l’aurait mise en pièces bien avant cette distance.') },
 ];
 const BYID = Object.fromEntries(OBJ.map(o => [o.id, o]));
+// grands satellites : rayon, demi-grand axe (km), période (jours, négative si rétrograde). « close » : ceux qui passent près de la Terre ; « lat » : écart voulu entre la Terre et le plan de l'orbite
+const MOONS = {
+  saturn: [{ n: T('Mimas'), r: 198.2, a: 185539, P: 0.942, map: 'mimas' }, { n: T('Encelade'), r: 252.1, a: 237948, P: 1.370, map: 'enceladus', gain: 1.25 }, { n: T('Téthys'), r: 531.1, a: 294619, P: 1.888, map: 'tethys', close: 2 },
+    { n: T('Dioné'), r: 561.4, a: 377396, P: 2.737, map: 'dione', close: 1 }, { n: T('Rhéa'), r: 763.8, a: 527108, P: 4.518, map: 'rhea', close: 3 }, { n: T('Titan'), r: 2574.7, a: 1221870, P: 15.945, mode: 5 }, { n: T('Japet'), r: 734.5, a: 3560820, P: 79.32, map: 'iapetus' }],
+  jupiter: [{ n: T('Io'), r: 1821.6, a: 421700, P: 1.769, map: 'io', close: 1 }, { n: T('Europe'), r: 1560.8, a: 671034, P: 3.551, map: 'europa', tint: [1, 0.9, 0.78], close: 2 }, { n: T('Ganymède'), r: 2634.1, a: 1070412, P: 7.155, map: 'ganymede', tint: [1, 0.93, 0.83] }, { n: T('Callisto'), r: 2410.3, a: 1882709, P: 16.689, map: 'callisto', tint: [0.95, 0.88, 0.78], gain: 0.8 }],
+  uranus: [{ n: T('Miranda'), r: 235.8, a: 129390, P: 1.413, mode: 4, tint: [1.1, 1.1, 1.1] }, { n: T('Ariel'), r: 578.9, a: 190900, P: 2.520, mode: 4, tint: [1.35, 1.35, 1.35], close: 1 }, { n: T('Umbriel'), r: 584.7, a: 266000, P: 4.144, mode: 4, tint: [0.75, 0.75, 0.75], close: 2 },
+    { n: T('Titania'), r: 788.9, a: 435910, P: 8.706, mode: 4, tint: [1.15, 1.1, 1.05], close: 3 }, { n: T('Obéron'), r: 761.4, a: 583520, P: 13.463, mode: 4, tint: [1.0, 0.95, 0.9] }],
+  neptune: [{ n: T('Triton'), r: 1353.4, a: 354759, P: -5.877, lat: 15, mode: 4, tint: [1.45, 1.3, 1.25], close: 1 }],
+};
 // élongation (angle Soleil-astre vu de la Terre) de chaque phase
 const PH = { full: 180, gib: 135, q1: 90, cres: 45 };
 
@@ -143,9 +152,15 @@ void main(){vec3 d=normalize(vW-cameraPosition);vec2 p=vW.xz*1000.;float fw=fwid
   gl_FragColor=vec4(col,1.);}`;
 const BALL_V = 'varying vec3 vO,vN,vW;varying vec2 vUv;uniform float uF2;void main(){vO=position;vUv=uv;vN=normalize(mat3(modelMatrix)*vec3(normal.x,normal.y*uF2,normal.z));vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}';
 const BALL_F = /* glsl */`precision highp float;varying vec3 vO,vN,vW;varying vec2 vUv;
-uniform sampler2D uMap;uniform float uMode,uGain,uEm,uTime,uDisc,uFl;uniform vec3 uTint,uCol,uSunO;
+uniform sampler2D uMap;uniform float uMode,uGain,uEm,uTime,uDisc,uFl;uniform vec3 uTint,uCol,uSunO;uniform vec4 uMS[8],uOcc;
 ${NOISE}${RING}${SKYF}
+// ombre des satellites (pénombre comprise : le Soleil fait 0,53°) et ombre de la planète sur ses satellites
+float shad(vec3 w){float s=1.;for(int i=0;i<8;i++){vec4 m=uMS[i];if(m.w<=0.)continue;vec3 oc=m.xyz-w;float t=dot(oc,uSun);if(t<=0.)continue;
+    float d=length(oc-uSun*t),pr=t*.00466,r=m.w,occ=min(1.,r*r/(pr*pr+1e-6));s*=1.-occ*(1.-smoothstep(abs(r-pr),r+pr,d));}
+  if(uOcc.w>0.){vec3 oc=uOcc.xyz-w;float t=dot(oc,uSun);if(t>0.)s*=smoothstep(uOcc.w*.97,uOcc.w*1.03,length(oc-uSun*t));}
+  return s;}
 void main(){vec3 N=normalize(vN),p=normalize(vO),V=normalize(vW-cameraPosition);float mu=dot(N,uSun),vz=max(dot(N,-V),0.);
+  if(uAir>.5&&V.y<-.0002)discard;
   float lit=pow(max(mu,0.),.75)*smoothstep(-.02,.1,mu);vec3 alb=vec3(0.),em=vec3(0.);
   if(uMode<.5)alb=texture2D(uMap,vUv).rgb*uTint;
   else if(uMode<1.5){float lat=asin(clamp(p.y,-1.,1.)),w=fbm3(vec3(p.x*3.,p.y*14.,p.z*3.))-.5,b=sin(lat*22.+w*2.2)*.5+.5,b2=sin(lat*7.+1.)*.5+.5;
@@ -154,14 +169,14 @@ void main(){vec3 N=normalize(vN),p=normalize(vO),V=normalize(vW-cameraPosition);
   else if(uMode<2.5){float w=fbm3(vec3(p.x*2.,p.y*6.,p.z*2.));alb=vec3(.93,.87,.70)*(.94+.1*w)*(1.-.07*smoothstep(.3,.8,sin(p.y*9.+w*3.)*.5+.5));}
   else if(uMode<3.5)alb=vec3(.67,.87,.90)*(.97+.03*sin(p.y*16.))*(1.-.08*smoothstep(.6,1.,p.y));
   else if(uMode<4.5){float hl=fbm(p*3.+5.),cr=fbm3(p*10.);alb=mix(vec3(.40,.38,.35),vec3(.62,.60,.56),smoothstep(.35,.7,hl))*(.8+.4*cr);
-    alb*=1.-.25*smoothstep(.66,.72,vnoise(p*14.))-.15*smoothstep(.7,.76,vnoise(p*33.));alb+=vec3(.22)*smoothstep(.8,.84,vnoise(p*21.+3.));}
+    alb*=1.-.25*smoothstep(.66,.72,vnoise(p*14.))-.15*smoothstep(.7,.76,vnoise(p*33.));alb+=vec3(.22)*smoothstep(.8,.84,vnoise(p*21.+3.));alb*=uTint;}
   else if(uMode<5.5){alb=vec3(.86,.58,.27)*(.95+.08*fbm3(p*3.))*(.85+.3*pow(1.-vz,2.));lit=smoothstep(-.25,.6,mu)*.95;}
   else if(uMode<6.5){float s=smoothstep(.52,.66,fbm3(p*2.6+3.)),g=fbm(p*38.);em=uCol*uEm*(.35+.65*pow(vz,.55))*(1.-.6*s)*(.9+.2*g);}
   else if(uMode<7.5){float lat=asin(clamp(p.y,-1.,1.)),w=fbm3(vec3(p.x*3.,p.y*9.,p.z*3.)),b=sin(lat*12.+w*3.)*.5+.5,cl=fbm(p*4.+vec3(uTime*.00002,0.,0.));
     em=mix(vec3(.10,.012,.03),uCol,.25+.75*smoothstep(.3,.85,b*.35+cl*.75))*uEm*(.45+.55*pow(vz,.4));}
   else if(uMode<8.5)alb=texture2D(uMap,.5+p.xy*.5*uDisc).rgb*uTint;
   else em=uCol*uEm*(.55+.45*pow(vz,.35));
-  vec3 col=(alb*lit*uGain+em)*extinct(V)+skyAll(V);
+  vec3 col=(alb*lit*shad(vW)*uGain+em)*extinct(V)+skyAll(V);
   gl_FragColor=vec4(col,1.);}`;
 const RING_V = 'varying vec2 vXY;varying vec3 vW;void main(){vXY=position.xy;vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}';
 const RING_F = /* glsl */`precision highp float;varying vec2 vXY;varying vec3 vW;uniform vec3 uSunO,uCamO;uniform float uCamY,uKR,uFl,uGain;${NOISE}${RING}${SKYF}
@@ -183,13 +198,17 @@ export function start() {
   const POLE = new THREE.Vector3(0, Math.sin(LAT), -Math.cos(LAT)), Q0 = new THREE.Vector3(0, Math.cos(LAT), Math.sin(LAT)), EAST = new THREE.Vector3(1, 0, 0);
   // direction du ciel (angle horaire H, déclinaison dec) dans le repère local : x vers l'est, y vers le zénith, −z vers le nord
   const eq = (Hh, dec, o) => o.copy(Q0).multiplyScalar(Math.cos(Hh) * Math.cos(dec)).addScaledVector(EAST, -Math.sin(Hh) * Math.cos(dec)).addScaledVector(POLE, Math.sin(dec));
-  const ECEN = new THREE.Vector3(0, -RE, 0), CAM0 = new THREE.Vector3(0, CAMH, 0);
+  const ECEN = new THREE.Vector3(0, -RE, 0), CAM0 = new THREE.Vector3(0, CAMH, 0), ORIG = new THREE.Vector3();
   const geoDir = new THREE.Vector3(), objP = new THREE.Vector3(), sunD = new THREE.Vector3(), axis = new THREE.Vector3(), tmp = new THREE.Vector3(), tmp2 = new THREE.Vector3(), SUNP = new THREE.Vector3(), toCam = new THREE.Vector3();
   const bx = new THREE.Vector3(), by = new THREE.Vector3(), bz = new THREE.Vector3(), M4 = new THREE.Matrix4(), Qi = new THREE.Quaternion(), ex = new THREE.Vector3(), ey = new THREE.Vector3();
-  let O = BYID.saturn, time = 0, objAlt = 0, OBJPOI;
+  let O = BYID.saturn, time = 0, objAlt = 0, OBJPOI, SATPOI, MSAT, SAT = null, near = null, ML = [], flip = false;
   const theta = (t) => -Math.PI / 2 + 2 * Math.PI * t / SID;
   const elong = (k) => (PH[k.opt.ph] || 180) * DEG;
-  const journalOf = (o) => [{ t: -2 * H, title: o.name, text: o.desc }, { t: 2.2 * H, title: T('Ce qui arriverait vraiment'), text: o.fate }];
+  const MTXT = { saturn: T('La Terre serait elle-même l’une des lunes de Saturne, entre les orbites de Dioné et de Rhéa. Téthys, Dioné et Rhéa, larges de 1 000 à 1 500 km, passeraient à 130 000 à 210 000 km de nous : chacune aussi grande que la Lune dans le ciel, et elles font le tour de Saturne en deux à quatre jours et demi. En vrai, la Terre et Dioné, presque sur la même orbite, finiraient sans doute par se percuter ou se repousser.'),
+    jupiter: T('La Terre se retrouverait juste à l’intérieur de l’orbite d’Io. Tous les deux jours environ, Io passerait à 43 000 km de nous : un disque jaune et orange presque dix fois plus large que la Lune, qui traverse le ciel en quelques heures. Europe paraîtrait un peu plus grande que la Lune, Ganymède un peu plus petite, Callisto bien plus petite.'),
+    uranus: T('Vu d’ici, les orbites de ses satellites sont très inclinées par rapport à la Terre : aucun ne s’approche à moins de 300 000 km. Ariel, Umbriel, Titania et Obéron resteraient de petits disques, de l’ordre d’un tiers de la Lune.'),
+    neptune: T('Triton tourne à l’envers, contre le sens de rotation de Neptune : c’est probablement un objet capturé, venu de la ceinture de Kuiper. Son orbite passe juste à l’intérieur de celle de la Terre ici : selon son orientation, il pourrait frôler la Terre à 100 000 km tous les six jours, trois fois plus large que la Lune.') };
+  const journalOf = (o) => [{ t: -2 * H, title: o.name, text: o.desc }, { t: 2.2 * H, title: T('Ce qui arriverait vraiment'), text: o.fate }].concat(MTXT[o.id] ? [{ t: 3.4 * H, title: T('Les satellites'), text: MTXT[o.id] }] : []);
   const kit = createKit({
     title: T('À la place de la Lune · la vraie taille des mondes'), kicker: T('Saturne, Jupiter, une naine rouge ou un trou noir, posés à 384 400 km'), h1: T('À la place de la Lune'),
     intro: T('Et si, à la place de la Lune, on mettait Saturne ? Ou Jupiter, Mars, une naine rouge, un trou noir ? Choisissez l’astre dans les réglages : chacun est posé à 384 400 km, la distance de la Lune, à sa vraie taille. Regardez-le se lever au-dessus de la ville.'),
@@ -197,15 +216,15 @@ export function start() {
     views: [{ id: 'ground', label: T('Depuis la Terre'), cam: { mode: 'look', fov: 60, yaw: Math.PI / 2, pitch: 0.15 } }, { id: 'space', label: T('Depuis l’espace'), cam: { mode: 'orbit', dist: 950000, min: 15000, max: 4e6, pitch: 0.32, yaw: 0.5, fov: 45 } }],
     options: [{ id: 'obj', type: 'select', label: T('Astre'), value: 'saturn', choices: OBJ.map(o => [o.id, o.name]) },
       { id: 'ph', type: 'select', label: T('Phase'), value: 'full', choices: [['full', T('Pleine (lever au coucher du Soleil)')], ['gib', T('Gibbeuse (lever l’après-midi)')], ['q1', T('Premier quartier (lever à midi)')], ['cres', T('Croissant (lever le matin)')]] },
-      { id: 'outline', label: T('Contour de la vraie Lune'), value: true }],
+      { id: 'outline', label: T('Contour de la vraie Lune'), value: true }, { id: 'moons', label: T('Satellites'), value: true }],
     onOpt: (id, v, k) => { if (id === 'obj') setObj(v); },
     t0: -2 * H, t1: 13 * H, tStart: -0.6 * H, speed0: 600, speedRange: [10, 7200], speeds: [30, 120, 300, 600, 1200, 2400, 3600],
     autoRate: () => lerp(240, 1500, sstep(0.12, 0.5, Math.abs(Math.sin(objAlt)))),
     moments: [{ label: T('Le lever'), t: 0.05 * H, view: 'ground', cam: { fov: 60, yaw: Math.PI / 2, pitch: 0.15 } }, { label: T('Au-dessus de la ville'), t: 1.3 * H, view: 'ground', cam: { fov: 60 }, focus: 1 },
       { label: T('En gros plan'), t: 1.6 * H, view: 'ground', focus: 1, zoom: 1 }, { label: T('Au plus haut'), t: 6 * H, view: 'ground', cam: { fov: 60 }, focus: 1 },
-      { label: T('Le coucher'), t: 11.9 * H, view: 'ground', cam: { fov: 60, yaw: -Math.PI / 2, pitch: 0.15 } }, { label: T('Depuis l’espace'), t: 3 * H, view: 'space', cam: { dist: 950000, pitch: 0.32 } }],
+      MSAT = { label: T('Un satellite au plus près'), t: 3 * H, view: 'ground', sat: 1 }, { label: T('Le coucher'), t: 11.9 * H, view: 'ground', cam: { fov: 60, yaw: -Math.PI / 2, pitch: 0.15 } }, { label: T('Depuis l’espace'), t: 3 * H, view: 'space', cam: { dist: 950000, pitch: 0.32 } }],
     journal: journalOf(O),
-    pois: [OBJPOI = { id: 'obj', label: O.name, pos: () => grp.position, r: () => O.R * (O.ring ? 2.4 : O.comp ? 18 : O.mode === 10 ? 3000 : 1.3) }, { id: 'earth', label: T('Terre'), pos: (t, k) => k.view === 'space' ? earth.position : null, r: 9000 }, { id: 'sun', label: T('Soleil'), far: true, pos: () => SUNP }],
+    pois: [OBJPOI = { id: 'obj', label: O.name, pos: () => grp.position, r: () => O.R * (O.ring ? 2.4 : O.comp ? 18 : O.mode === 10 ? 3000 : 1.3) }, SATPOI = { id: 'sat', label: T('Satellite'), pos: (t, k) => k.opt.moons && SAT ? SAT.mesh.position : null, r: () => SAT ? SAT.r * 5 : 1000 }, { id: 'earth', label: T('Terre'), pos: (t, k) => k.view === 'space' ? earth.position : null, r: 9000 }, { id: 'sun', label: T('Soleil'), far: true, pos: () => SUNP }],
     clock: (t) => {
       const hs = ((12 + (theta(t) + elong(kit)) / (2 * Math.PI) * 24) % 24 + 24) % 24, hh = Math.floor(hs), mm = Math.floor((hs - hh) * 60);
       const alt = objAlt / DEG;
@@ -223,18 +242,19 @@ export function start() {
       const sg = (x) => { const q = Math.pow(10, Math.floor(Math.log10(x)) - 1); return Math.round(x / q) * q; };
       s += TF('Marées : <b>{0} fois</b> celles de la Lune · un tour l’un autour de l’autre : {1}', [tide < 10 ? fr(tide, tide < 1 ? 2 : 1) : tide < 1e6 ? fr(sg(tide), 0) : TF('{0} millions', [fr(sg(tide) / 1e6, 0)]), fmtDur(P)]);
       if (roche > D) s += ' · ' + T('<b>la marée disloquerait la Terre</b>');
+      if (near) s += '<br>' + TF('Satellite le plus proche : <b>{0}</b>, à {1} · {2}° dans le ciel, {3} fois la Lune', [near.n, fmtDist(near.d), fr(near.ang, near.ang < 1 ? 2 : 1), fr(near.ang / 0.518, 1)]);
       return s;
     },
     distLabel: (d) => fmtDist(d), bloom: [0.45, 0.5, 0.95], exposure: 1.0,
     onView: (id, k) => { if (id === 'space') { const el = elong(k); k.cam.target.set(D * 0.45, 0, 0); k.cam.yaw = Math.atan2(Math.cos(el), Math.sin(el) + 1); } },
-    onJump: (m, k) => { if (m && m.focus) k.setFocus(OBJPOI); if (m && m.zoom) k.cam.fov = O.mode === 10 ? 6 : clamp(2 * Math.atan((O.ring ? O.rOut : O.comp ? O.comp.sep * 1.5 : O.R) / D) / DEG * 1.6, 1.2, 55); },
+    onJump: (m, k) => { if (m && m.sat) { if (SAT) { k.setOpt('ph', SAT.ph); k.setFocus(SATPOI); k.cam.fov = clamp(2 * Math.atan(SAT.r / SAT.dmin) / DEG * 5, 3, 45); } else { k.setFocus(OBJPOI); k.cam.fov = 60; } } if (m && m.focus) k.setFocus(OBJPOI); if (m && m.zoom) k.cam.fov = O.mode === 10 ? 6 : clamp(2 * Math.atan((O.ring ? O.rOut : O.comp ? O.comp.sep * 1.5 : O.R) / D) / DEG * 1.6, 1.2, 55); },
     update(t, dt, k) {
       time += dt; const gnd = k.view === 'ground', th = theta(t), el = elong(k), u = U;
       sky.visible = true; sea.visible = cityM.visible = gnd; earth.visible = orbit.visible = !gnd;
       const camP = gnd ? CAM0 : k.camera.position;
       if (gnd) {
         eq(th, 0, geoDir); objP.copy(ECEN).addScaledVector(geoDir, D); eq(th + el, 0, sunD); SUNP.copy(sunD).multiplyScalar(1e9);
-        eq(th + Math.PI, Math.PI / 2 - (O.open || 20) * DEG, axis);
+        eq(th + (flip ? 0 : Math.PI), Math.PI / 2 - (O.open || 20) * DEG, axis);
         // les étoiles tournent avec le ciel : repère équatorial (x vers l'ascension droite 0, z vers le pôle)
         ex.copy(Q0).multiplyScalar(Math.cos(th)).addScaledVector(EAST, -Math.sin(th)); ey.copy(Q0).multiplyScalar(Math.sin(th)).addScaledVector(EAST, Math.cos(th));
         tmp.copy(ex).multiplyScalar(Math.cos(RA0)).addScaledVector(ey, -Math.sin(RA0)); ey.multiplyScalar(Math.cos(RA0)).addScaledVector(ex, Math.sin(RA0)); ex.copy(tmp);
@@ -250,10 +270,24 @@ export function start() {
       grp.position.copy(objP); toCam.copy(camP).sub(objP).normalize();
       // repère de l'astre : y = axe de rotation, z = vers l'observateur (perpendiculaire à l'axe)
       if (O.mode === 8) { bz.copy(toCam); by.copy(axis).addScaledVector(bz, -axis.dot(bz)).normalize(); }
-      else { by.copy(axis); bz.copy(toCam).addScaledVector(by, -toCam.dot(by)).normalize(); }
+      else { by.copy(axis); tmp.copy(gnd ? ECEN : ORIG).sub(objP).normalize(); bz.copy(tmp).addScaledVector(by, -tmp.dot(by)).normalize(); }
       bx.crossVectors(by, bz); M4.makeBasis(bx, by, bz); grp.quaternion.setFromRotationMatrix(M4); grp.scale.setScalar(O.R);
       Qi.copy(grp.quaternion).invert(); const sunO = tmp.copy(sunD).applyQuaternion(Qi); BU.uSunO.value.copy(sunO); RU.uCamY.value = tmp2.copy(camP).sub(objP).applyQuaternion(Qi).y; RU.uCamO.value.copy(tmp2).divideScalar(O.R);
       ball.rotation.y = O.spin ? 2 * Math.PI * t / (O.spin * H) : 0; BU.uTime.value = time;
+      // satellites : position sur l'orbite, ombres croisées, ordre de dessin (la profondeur est trop imprécise à ces distances)
+      const showM = k.opt.moons && ML.length > 0; near = null; let ni = 0;
+      for (let i = 0; i < MPOOL.length; i++) { const mm = MPOOL[i], m = ML[i]; mm.mesh.visible = showM && !!m; BU.uMS.value[i].set(0, 0, 0, 0); if (!mm.mesh.visible) continue;
+        const lam = m.lam0 + 2 * Math.PI * t / (m.P * 86400); tmp.set(m.a * Math.sin(lam), -m.a * Math.cos(lam) * Math.sin(m.psi), m.a * Math.cos(lam) * Math.cos(m.psi)).applyQuaternion(grp.quaternion);
+        mm.mesh.position.copy(objP).add(tmp); mm.mesh.scale.setScalar(m.r); mm.mesh.lookAt(objP); mm.u.uOcc.value.set(objP.x, objP.y, objP.z, O.R);
+        BU.uMS.value[i].set(mm.mesh.position.x, mm.mesh.position.y, mm.mesh.position.z, m.r);
+        const dd = mm.mesh.position.distanceTo(gnd ? CAM0 : ORIG), ang = 2 * Math.atan(m.r / dd) / DEG; if (!near || ang > near.ang) near = { n: m.n, d: dd, ang };
+      }
+      // vue de l'espace : les orbites et un repère pour chaque satellite (ils sont trop petits pour être vus à cette échelle)
+      orbG.visible = showM && !gnd; orbG.position.copy(objP); orbG.quaternion.copy(grp.quaternion);
+      MPOOL.forEach((mm, i) => { const m = ML[i]; mm.line.visible = mm.dot.visible = orbG.visible && !!m; if (!mm.line.visible) return; mm.line.scale.setScalar(m.a); mm.line.rotation.x = m.psi; mm.dot.position.copy(mm.mesh.position); mm.dot.scale.setScalar(Math.max(mm.mesh.position.distanceTo(camP) * 0.012, m.r * 3)); });
+      const order = [{ o: ball, d: objP.distanceTo(camP) }].concat(MPOOL.filter(mm => mm.mesh.visible).map(mm => ({ o: mm.mesh, d: mm.mesh.position.distanceTo(camP) }))).sort((a, b) => b.d - a.d);
+      order.forEach((e, i) => { e.o.renderOrder = -60 + i * 2; }); ring.renderOrder = ball.renderOrder + 1; comp.renderOrder = ball.renderOrder;
+      for (const mt of FAR) mt.depthTest = !gnd;
       // le ciel, la mer, la ville
       const tc = tmp2.copy(objP).sub(camP).normalize(); objAlt = Math.asin(clamp(tc.y, -1, 1));
       u.uSun.value.copy(sunD); u.uOD.value.copy(tc); u.uAir.value = gnd ? 1 : 0; u.uT.value = time;
@@ -285,14 +319,18 @@ export function start() {
   const sea = new THREE.Mesh(new THREE.CircleGeometry(60, 128), new THREE.ShaderMaterial({ uniforms: U, vertexShader: SEA_V, fragmentShader: SEA_F })); sea.rotation.x = -Math.PI / 2; sea.renderOrder = 1; S.add(sea);
   // l'astre : une boule (aplatie si besoin), des anneaux, un compagnon
   const tex = {}; const loadTex = (n) => { if (!n) return null; if (!tex[n]) { const x = new THREE.TextureLoader().load(window.ASSETS[n]); x.colorSpace = THREE.SRGBColorSpace; x.anisotropy = 8; x.wrapS = THREE.RepeatWrapping; tex[n] = x; } return tex[n]; };
-  const ballU = () => ({ ...U, uMap: { value: null }, uMode: { value: 0 }, uGain: { value: 1 }, uEm: { value: 0 }, uTime: { value: 0 }, uDisc: { value: 1 }, uFl: { value: 1 }, uF2: { value: 1 }, uTint: { value: new THREE.Vector3(1, 1, 1) }, uCol: { value: new THREE.Vector3(1, 1, 1) }, uSunO: { value: new THREE.Vector3(0, 1, 0) } });
+  const ballU = () => ({ ...U, uMS: { value: Array.from({ length: 8 }, () => new THREE.Vector4()) }, uOcc: { value: new THREE.Vector4() }, uMap: { value: null }, uMode: { value: 0 }, uGain: { value: 1 }, uEm: { value: 0 }, uTime: { value: 0 }, uDisc: { value: 1 }, uFl: { value: 1 }, uF2: { value: 1 }, uTint: { value: new THREE.Vector3(1, 1, 1) }, uCol: { value: new THREE.Vector3(1, 1, 1) }, uSunO: { value: new THREE.Vector3(0, 1, 0) } });
   const BU = ballU(), CU = ballU(); CU.uSunO = BU.uSunO;
   const grp = new THREE.Group(); S.add(grp);
-  const ball = new THREE.Mesh(new THREE.SphereGeometry(1, 160, 112), new THREE.ShaderMaterial({ uniforms: BU, vertexShader: BALL_V, fragmentShader: BALL_F })); grp.add(ball);
-  const comp = new THREE.Mesh(new THREE.SphereGeometry(1, 96, 64), new THREE.ShaderMaterial({ uniforms: CU, vertexShader: BALL_V, fragmentShader: BALL_F })); grp.add(comp);
+  const ball = new THREE.Mesh(new THREE.SphereGeometry(1, 160, 112), new THREE.ShaderMaterial({ uniforms: BU, vertexShader: BALL_V, fragmentShader: BALL_F, transparent: true })); grp.add(ball);
+  const comp = new THREE.Mesh(new THREE.SphereGeometry(1, 96, 64), new THREE.ShaderMaterial({ uniforms: CU, vertexShader: BALL_V, fragmentShader: BALL_F, transparent: true })); grp.add(comp);
   const RU = { ...U, uSunO: BU.uSunO, uCamO: { value: new THREE.Vector3(0, 0, 10) }, uCamY: { value: 1 }, uKR: { value: 1 }, uFl: { value: 0.902 }, uGain: { value: 1 } };
+  const MGEO = new THREE.SphereGeometry(1, 96, 64), MPOOL = Array.from({ length: 8 }, () => { const u = ballU(); u.uSunO = BU.uSunO; const mesh = new THREE.Mesh(MGEO, new THREE.ShaderMaterial({ uniforms: u, vertexShader: BALL_V, fragmentShader: BALL_F, transparent: true })); mesh.visible = false; S.add(mesh); return { mesh, u }; });
   const ring = new THREE.Mesh(new THREE.RingGeometry(1.2, 2.36, 384, 1), new THREE.ShaderMaterial({ uniforms: RU, vertexShader: RING_V, fragmentShader: RING_F, transparent: true, depthWrite: false, depthTest: false, side: THREE.DoubleSide }));
   ring.rotation.x = -Math.PI / 2; ring.renderOrder = 2; grp.add(ring);
+  const orbG = new THREE.Group(); S.add(orbG); const OGEO = new THREE.BufferGeometry().setFromPoints(Array.from({ length: 257 }, (_, i) => new THREE.Vector3(Math.sin(i / 128 * Math.PI), 0, Math.cos(i / 128 * Math.PI))));
+  for (const mm of MPOOL) { mm.line = new THREE.LineLoop(OGEO, new THREE.LineBasicMaterial({ color: 0xe0cfa0, transparent: true, opacity: 0.4, depthWrite: false })); orbG.add(mm.line); mm.dot = makeGlow(0xfff2d8, 1, 0.9); S.add(mm.dot); }
+  const FAR = [ball.material, comp.material, ...MPOOL.map(mm => mm.mesh.material)];
   const glow = makeGlow(0xffffff, 1, 1); S.add(glow);
   const outline = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(Array.from({ length: 129 }, (_, i) => new THREE.Vector3(Math.cos(i / 64 * Math.PI), Math.sin(i / 64 * Math.PI), 0))), new THREE.LineBasicMaterial({ color: 0xbfe0ff, transparent: true, opacity: 0.95, depthTest: false, depthWrite: false }));
   outline.renderOrder = 12; outline.frustumCulled = false; S.add(outline);
@@ -307,7 +345,36 @@ export function start() {
     BU.uTint.value.set(...(O.tint || [1, 1, 1])); BU.uEm.value = O.star ? O.star.em : 0; if (O.star) BU.uCol.value.set(...O.star.col);
     ball.visible = O.mode !== 10; ring.visible = !!O.ring; RU.uKR.value = O.ring || 1; RU.uFl.value = f;
     comp.visible = !!O.comp; if (O.comp) { CU.uMap.value = loadTex(O.comp.map); CU.uMode.value = 0; CU.uGain.value = 1.1; comp.scale.setScalar(O.comp.R / O.R); comp.position.set(O.comp.sep / O.R, 0, 0); }
-    kit.setJournal(journalOf(O)); const sp = document.querySelector('#pois .poi span'); if (sp) sp.textContent = O.name;
+    planMoons(); kit.setJournal(journalOf(O)); const sp = document.querySelector('#pois .poi span'); if (sp) sp.textContent = O.name;
+  }
+  // on règle la phase de chaque satellite pour que ses passages au plus près tombent la nuit, quand il est haut dans le ciel, à des heures différentes
+  // on règle chaque satellite pour que ses passages au plus près tombent quand il est haut dans le ciel, à des heures différentes ;
+  // on choisit la face de la planète tournée vers nous, et, pour le moment « au plus près », la phase qui l'éclaire en pleine nuit
+  function planMoons() {
+    const list = MOONS[O.id] || []; ML = list.map(m => ({ ...m })); SAT = null; flip = false; if (!ML.length) return;
+    const g = new THREE.Vector3(), p = new THREE.Vector3(), ax = new THREE.Vector3(), q = new THREE.Quaternion(), e = new THREE.Vector3(), X = new THREE.Vector3(), Y = new THREE.Vector3(), Z = new THREE.Vector3(), M = new THREE.Matrix4(), w = new THREE.Vector3(), sd = new THREE.Vector3();
+    const frame = (tt, fl) => { const th = theta(tt); eq(th, 0, g); p.copy(ECEN).addScaledVector(g, D); eq(th + (fl ? 0 : Math.PI), Math.PI / 2 - (O.open || 20) * DEG, ax);
+      Y.copy(ax); e.copy(ECEN).sub(p).normalize(); Z.copy(e).addScaledVector(Y, -e.dot(Y)).normalize(); X.crossVectors(Y, Z); M.makeBasis(X, Y, Z); q.setFromRotationMatrix(M); };
+    const R = (i) => { const x = Math.sin(i * 12.9898 + 7.1) * 43758.5453; return x - Math.floor(x); };
+    const plan = (fl) => {
+      frame(3 * H, fl); const eL = e.clone().applyQuaternion(q.clone().invert()), latE = Math.asin(clamp(eL.y, -1, 1)), used = [], res = {}; let score = 0;
+      ML.forEach((m, i) => { m.psi = m.lat ? -(latE - Math.sign(latE) * m.lat * DEG) : 0; m.dmin = Math.hypot(m.a * Math.sin(m.psi + latE), m.a * Math.cos(m.psi + latE) - D); });
+      ML.filter(x => x.close).sort((a, b) => a.close - b.close).forEach((m, n) => {
+        let best = null;
+        for (let tc = 0.6 * H; tc <= 11.4 * H; tc += 0.2 * H) {
+          if (used.some(u => Math.abs(u - tc) < 1.8 * H)) continue; frame(tc, fl);
+          w.set(0, -m.a * Math.sin(m.psi), m.a * Math.cos(m.psi)).applyQuaternion(q).add(p).sub(CAM0).normalize();
+          if (!best || w.y > best.alt) best = { tc, alt: w.y, dir: w.clone() };
+        }
+        if (best) { used.push(best.tc); res[m.n] = best; score += best.alt * (n ? 0.3 : 1); }
+      });
+      return { score, res };
+    };
+    const a0 = plan(false), a1 = plan(true); flip = a1.score > a0.score; const A = flip ? a1 : plan(false);
+    ML.forEach((m, i) => { const b = A.res[m.n]; m.lam0 = b ? -2 * Math.PI * b.tc / (m.P * 86400) : 2 * Math.PI * R(i + O.R); if (b) { m.tc = b.tc; if (!SAT || m.close < SAT.close) SAT = m; } });
+    if (SAT) { const b = A.res[SAT.n]; let bs = -1; for (const ph in PH) { eq(theta(b.tc) + PH[ph] * DEG, 0, sd); const sc = (1 - b.dir.dot(sd)) / 2 * (1 - sstep(-0.2, 0, sd.y)); if (sc > bs) { bs = sc; SAT.ph = ph; } } MSAT.t = SAT.tc; }
+    ML.forEach((m, i) => { const mm = MPOOL[i]; m.mesh = mm.mesh; const u = mm.u; u.uMap.value = loadTex(m.map); u.uMode.value = m.mode !== undefined ? m.mode : 0; u.uGain.value = m.gain || 1.1; u.uTint.value.set(...(m.tint || [1, 1, 1])); u.uEm.value = 0; });
+    const sp = document.querySelectorAll('#pois .poi span'); if (sp[1] && SAT) sp[1].textContent = SAT.n;
   }
   setObj(kit.opt.obj);
   kit.run();
