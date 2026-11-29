@@ -81,54 +81,60 @@
    "ev_rogue.js:72"
   ]
  },
- "Une explosion nucléaire, à votre distance": {
+ "À la place de la Lune": {
   "at": [
    "app.js:20",
+   "ev_size.js:185"
+  ]
+ },
+ "Une explosion nucléaire, à votre distance": {
+  "at": [
+   "app.js:21",
    "ev_nuke.js:118"
   ]
  },
  "DART : dévier un astéroïde": {
   "at": [
-   "app.js:21",
+   "app.js:22",
    "ev_dart.js:22"
   ]
  },
  "La jeune Lune": {
   "at": [
-   "app.js:22",
+   "app.js:23",
    "ev_moon.js:47"
   ]
  },
  "Événements cosmiques": {
   "at": [
-   "app.js:25"
+   "app.js:26"
   ]
  },
  "La version {0} est disponible (vous avez la {1}).": {
   "at": [
-   "app.js:41"
+   "app.js:42"
   ],
   "args": "v, VERSION"
  },
  "La télécharger": {
   "at": [
-   "app.js:41"
+   "app.js:42"
   ]
  },
  "Ne plus vérifier": {
   "at": [
-   "app.js:41"
+   "app.js:42"
   ]
  },
  "Menu": {
   "at": [
-   "app.js:57",
+   "app.js:58",
    "kit.js:159"
   ]
  },
  "Retour au menu": {
   "at": [
-   "app.js:57"
+   "app.js:58"
   ]
  },
  "Notre voisine": {
@@ -1843,7 +1849,9 @@
  },
  "Depuis l’espace": {
   "at": [
-   "ev_moon.js:50"
+   "ev_moon.js:50",
+   "ev_size.js:188",
+   "ev_size.js:197"
   ]
  },
  "Cent ans après l’impact": {
@@ -1991,7 +1999,7 @@
   "at": [
    "ev_moon.js:69",
    "ev_saturn.js:15",
-   "ev_sun.js:18"
+   "ev_size.js:199"
   ]
  },
  "Orbite actuelle de la Lune": {
@@ -2659,7 +2667,7 @@
   "at": [
    "ev_phobos.js:41",
    "ev_saturn.js:15",
-   "ev_sun.js:18"
+   "ev_size.js:32"
   ]
  },
  "Phobos": {
@@ -3102,40 +3110,46 @@
  "Mercure": {
   "at": [
    "ev_saturn.js:14",
+   "ev_size.js:41",
    "ev_sun.js:18"
   ]
  },
  "Vénus": {
   "at": [
    "ev_saturn.js:14",
+   "ev_size.js:29",
    "ev_sun.js:18"
   ]
  },
  "Jupiter": {
   "at": [
    "ev_saturn.js:16",
-   "ev_sl9.js:56",
-   "ev_sun.js:18"
+   "ev_size.js:17",
+   "ev_sl9.js:56"
   ]
  },
  "Saturne": {
   "at": [
-   "ev_saturn.js:16"
+   "ev_saturn.js:16",
+   "ev_size.js:14"
   ]
  },
  "Uranus": {
   "at": [
-   "ev_saturn.js:16"
+   "ev_saturn.js:16",
+   "ev_size.js:20"
   ]
  },
  "Neptune": {
   "at": [
-   "ev_saturn.js:17"
+   "ev_saturn.js:17",
+   "ev_size.js:23"
   ]
  },
  "Titan": {
   "at": [
-   "ev_saturn.js:17"
+   "ev_saturn.js:17",
+   "ev_size.js:38"
   ]
  },
  "Un visiteur invisible": {
@@ -3392,6 +3406,417 @@
    "ev_saturn.js:133"
   ],
   "args": "fr(tide, tide < 10 ? 1 : 0)"
+ },
+ "Saturne mesure 120 500 km d’un bord à l’autre, 35 fois la Lune. À sa place, elle couvre 18° du ciel, et ses anneaux près de 40° : deux mains ouvertes à bout de bras. Les anneaux, des milliards de morceaux de glace, projettent leur ombre sur la planète.": {
+  "at": [
+   "ev_size.js:15"
+  ]
+ },
+ "Saturne pèse 95 fois la Terre : c’est la Terre qui tournerait autour d’elle, en 2,8 jours. Ses marées vaudraient 7 700 fois celles de la Lune. Et une nuit de pleine phase serait aussi claire qu’un jour très couvert.": {
+  "at": [
+   "ev_size.js:16"
+  ]
+ },
+ "Jupiter : 143 000 km de diamètre, onze fois la Terre, 41 fois la Lune. Il couvre 21° du ciel. Ses bandes et la Grande Tache rouge, plus large que la Terre, défilent sous vos yeux : il fait un tour sur lui-même en moins de dix heures.": {
+  "at": [
+   "ev_size.js:18"
+  ]
+ },
+ "Avec 318 fois la masse de la Terre, il nous mettrait en orbite autour de lui : un tour en un jour et demi. Ses marées vaudraient 26 000 fois celles de la Lune, et une nuit de pleine phase serait plus claire qu’un jour couvert.": {
+  "at": [
+   "ev_size.js:19"
+  ]
+ },
+ "Uranus fait quatre fois la largeur de la Terre et occupe 7,6° du ciel, quinze Lunes. Elle tourne couchée sur le côté, l’axe presque dans le plan de son orbite. Ses anneaux, étroits et sombres comme du charbon, sont à peine visibles.": {
+  "at": [
+   "ev_size.js:21"
+  ]
+ },
+ "Une teinte bleu-vert pâle, presque sans détail : le méthane de son atmosphère absorbe le rouge. Sa masse de 14,5 Terres ferait tourner la Terre autour d’elle en une semaine.": {
+  "at": [
+   "ev_size.js:22"
+  ]
+ },
+ "Neptune, à peine plus petite qu’Uranus, d’un bleu plus profond, couvre 7,4° du ciel. Ses vents sont les plus rapides du système solaire : plus de 2 000 km/h.": {
+  "at": [
+   "ev_size.js:24"
+  ]
+ },
+ "Pas de surface : sous les nuages de méthane, un manteau d’eau, d’ammoniac et de méthane sous pression. Sa masse de 17 Terres ferait de la Terre son satellite, avec un tour en six jours et demi.": {
+  "at": [
+   "ev_size.js:25"
+  ]
+ },
+ "Une seconde Terre": {
+  "at": [
+   "ev_size.js:26"
+  ]
+ },
+ "C’est ce que voient les astronautes depuis la Lune : la Terre y fait 3,7 fois la largeur de la Lune. Pleine, elle éclaire 49 fois plus que la pleine Lune chez nous.": {
+  "at": [
+   "ev_size.js:27"
+  ]
+ },
+ "Deux Terres de même masse formeraient une planète double, chacune tournant autour de leur centre commun en dix-neuf jours et demi. Les marées vaudraient 81 fois celles d’aujourd’hui.": {
+  "at": [
+   "ev_size.js:28"
+  ]
+ },
+ "Vénus est presque la jumelle de la Terre par la taille : 1,8° dans le ciel, 3,5 Lunes. On ne voit que le sommet de ses nuages d’acide sulfurique, d’un blanc crème, sans aucun détail : c’est l’astre le plus réfléchissant de la liste.": {
+  "at": [
+   "ev_size.js:30"
+  ]
+ },
+ "Pleine, elle éclairerait 70 fois plus que la pleine Lune : assez pour lire. Sous ces nuages, il fait 460 °C, sous 92 fois la pression de l’air terrestre.": {
+  "at": [
+   "ev_size.js:31"
+  ]
+ },
+ "Mars fait la moitié de la Terre : 1° dans le ciel, deux Lunes. À l’œil nu, on distinguerait ses plaines sombres, ses calottes polaires et peut-être Valles Marineris, un canyon long comme les États-Unis.": {
+  "at": [
+   "ev_size.js:33"
+  ]
+ },
+ "Pleine, elle serait cinq fois plus lumineuse que la pleine Lune, d’un orange franc. Ses marées vaudraient neuf fois celles de la Lune.": {
+  "at": [
+   "ev_size.js:34"
+  ]
+ },
+ "Ganymède": {
+  "at": [
+   "ev_size.js:35"
+  ]
+ },
+ "Ganymède, le plus gros satellite du système solaire, est plus large que Mercure. Une fois et demie la Lune dans le ciel, plus claire, avec des bandes de glace striées entre des terrains sombres plus anciens.": {
+  "at": [
+   "ev_size.js:36"
+  ]
+ },
+ "Sous sa croûte de glace se cache probablement un océan d’eau salée d’une centaine de kilomètres de profondeur. C’est le seul satellite connu qui ait son propre champ magnétique.": {
+  "at": [
+   "ev_size.js:37"
+  ]
+ },
+ "Titan, la grande lune de Saturne, est noyé dans une brume orange : son atmosphère est plus épaisse que celle de la Terre. Dans le ciel, une boule orangée à peine plus large que la Lune, sans aucun relief visible.": {
+  "at": [
+   "ev_size.js:39"
+  ]
+ },
+ "Sous la brume : des lacs et des mers de méthane et d’éthane liquides, des dunes de grains organiques, et −180 °C.": {
+  "at": [
+   "ev_size.js:40"
+  ]
+ },
+ "Mercure ressemble à notre Lune : cratères, plaines de lave, pas d’atmosphère. Elle est à peine plus grande, 1,4 fois sa largeur dans le ciel.": {
+  "at": [
+   "ev_size.js:42"
+  ]
+ },
+ "Avec son énorme noyau de fer, elle pèse quatre fois et demie plus que la Lune : des marées quatre fois et demie plus fortes, et une pleine phase deux fois plus lumineuse.": {
+  "at": [
+   "ev_size.js:43"
+  ]
+ },
+ "Io": {
+  "at": [
+   "ev_size.js:44"
+  ]
+ },
+ "Io a presque exactement la taille de la Lune. Mais c’est le monde le plus volcanique du système solaire : plus de 400 volcans actifs, des panaches de soufre jusqu’à 400 km de haut.": {
+  "at": [
+   "ev_size.js:45"
+  ]
+ },
+ "Jaune, orange, blanc et noir : du soufre et du dioxyde de soufre gelé. Son volcanisme vient des marées de Jupiter ; ici, celles de la Terre, bien plus faibles, ne suffiraient pas à l’entretenir.": {
+  "at": [
+   "ev_size.js:46"
+  ]
+ },
+ "La Lune (pour comparer)": {
+  "at": [
+   "ev_size.js:47"
+  ]
+ },
+ "La vraie Lune, l’étalon : 3 475 km de diamètre, 0,52° dans le ciel. Votre petit doigt tendu à bout de bras la cache entièrement.": {
+  "at": [
+   "ev_size.js:48"
+  ]
+ },
+ "Son sol est l’un des plus sombres de la liste : il ne renvoie que 12 % de la lumière, autant que l’asphalte. Elle paraît blanche parce qu’on la voit sur un ciel noir.": {
+  "at": [
+   "ev_size.js:49"
+  ]
+ },
+ "Europe": {
+  "at": [
+   "ev_size.js:50"
+  ]
+ },
+ "Europe, un peu plus petite que la Lune, est couverte d’une croûte de glace parmi les plus lisses du système solaire, rayée de longues fissures brun-rouge.": {
+  "at": [
+   "ev_size.js:51"
+  ]
+ },
+ "Sous la glace, un océan d’eau salée qui contiendrait deux fois plus d’eau que tous les océans de la Terre. Sa glace la rendrait quatre fois et demie plus lumineuse que la pleine Lune.": {
+  "at": [
+   "ev_size.js:52"
+  ]
+ },
+ "Pluton et Charon": {
+  "at": [
+   "ev_size.js:53"
+  ]
+ },
+ "Pluton est plus petite que la Lune : 0,35° dans le ciel. Charon, sa compagne, fait la moitié de sa taille ; à cette distance, elle serait à près de 3° d’elle, six Lunes.": {
+  "at": [
+   "ev_size.js:54"
+  ]
+ },
+ "Le grand cœur clair de Pluton est un glacier d’azote solide, Spoutnik Planitia, aussi large que la France. Pluton et Charon montrent toujours la même face l’une à l’autre.": {
+  "at": [
+   "ev_size.js:55"
+  ]
+ },
+ "Proxima du Centaure, une naine rouge": {
+  "at": [
+   "ev_size.js:56"
+  ]
+ },
+ "Proxima du Centaure, l’étoile la plus proche du Soleil, est une naine rouge une fois et demie plus large que Jupiter. Posée ici, elle couvre 31° du ciel, soixante Lunes. Sa surface à 2 700 °C est couverte de taches, et secouée d’éruptions violentes.": {
+  "at": [
+   "ev_size.js:57"
+  ]
+ },
+ "La Terre recevrait 240 fois l’énergie du Soleil, surtout en infrarouge : les océans bouilliraient et la surface monterait vers 700 °C. Elle ferait le tour de l’étoile en trois heures et quart.": {
+  "at": [
+   "ev_size.js:58"
+  ]
+ },
+ "Luhman 16 B, une naine brune": {
+  "at": [
+   "ev_size.js:59"
+  ]
+ },
+ "Luhman 16 B, à 6,5 années-lumière, est une naine brune : trop légère, 29 fois Jupiter, pour allumer la fusion de l’hydrogène, elle se refroidit depuis sa naissance. De la taille de Jupiter, elle couvre 21° du ciel et luit d’un rouge sombre, à 1 050 °C.": {
+  "at": [
+   "ev_size.js:60"
+  ]
+ },
+ "Sa météo a été cartographiée : des bandes et des trouées dans des nuages de silicates et de fer. La Terre recevrait trois fois l’énergie du Soleil, surtout en infrarouge : assez pour que l’effet de serre s’emballe et que les océans finissent par s’évaporer.": {
+  "at": [
+   "ev_size.js:61"
+  ]
+ },
+ "Sirius B, une naine blanche": {
+  "at": [
+   "ev_size.js:62"
+  ]
+ },
+ "Sirius B, compagne de l’étoile la plus brillante du ciel, est une naine blanche : le cœur mis à nu d’une étoile morte. Toute la masse du Soleil dans une boule plus petite que la Terre, à 25 000 °C. Dans le ciel : 1,7°, trois Lunes, aveuglante.": {
+  "at": [
+   "ev_size.js:63"
+  ]
+ },
+ "Elle verserait sur la Terre 3 700 fois l’énergie du Soleil. Mais la question ne se pose pas : sa marée, 28 millions de fois celle de la Lune, disloquerait la Terre à cette distance.": {
+  "at": [
+   "ev_size.js:64"
+  ]
+ },
+ "Un trou noir de dix masses solaires": {
+  "at": [
+   "ev_size.js:65"
+  ]
+ },
+ "Dix masses solaires derrière un horizon de 59 km de diamètre. Son ombre ne ferait qu’une minute et demie d’arc : invisible. Ce qu’on verrait, c’est la lumière des étoiles déviée, un anneau d’Einstein de 1,4°, près de trois Lunes, où les étoiles se dédoublent et s’étirent en arcs.": {
+  "at": [
+   "ev_size.js:66"
+  ]
+ },
+ "De jour, rien : le ciel bleu est partout pareil, sa déformation ne se voit pas. Mais la Terre n’y survivrait pas : la marée, 270 millions de fois celle de la Lune, l’aurait mise en pièces bien avant cette distance.": {
+  "at": [
+   "ev_size.js:67"
+  ]
+ },
+ "Ce qui arriverait vraiment": {
+  "at": [
+   "ev_size.js:183"
+  ]
+ },
+ "À la place de la Lune · la vraie taille des mondes": {
+  "at": [
+   "ev_size.js:185"
+  ]
+ },
+ "Saturne, Jupiter, une naine rouge ou un trou noir, posés à 384 400 km": {
+  "at": [
+   "ev_size.js:185"
+  ]
+ },
+ "Et si, à la place de la Lune, on mettait Saturne ? Ou Jupiter, Mars, une naine rouge, un trou noir ? Choisissez l’astre dans les réglages : chacun est posé à 384 400 km, la distance de la Lune, à sa vraie taille. Regardez-le se lever au-dessus de la ville.": {
+  "at": [
+   "ev_size.js:186"
+  ]
+ },
+ "Tailles, masses, albédos et luminosités sont les valeurs publiées ; la brillance, les marées et la période de révolution en sont calculées. La scène garde la course de la Lune dans le ciel : en réalité, la plupart de ces astres feraient tourner la Terre autour d’eux. Cartes de Jupiter, Neptune, Mars, Io, Europe, Ganymède, Pluton et Charon, photographies de la Terre et de la Lune : NASA. Saturne, Uranus, Vénus, Mercure, Titan et les étoiles sont dessinés d’après les images connues. La ville, la mer et le ciel sont une mise en scène.": {
+  "at": [
+   "ev_size.js:187"
+  ]
+ },
+ "Astre": {
+  "at": [
+   "ev_size.js:189"
+  ]
+ },
+ "Phase": {
+  "at": [
+   "ev_size.js:190"
+  ]
+ },
+ "Pleine (lever au coucher du Soleil)": {
+  "at": [
+   "ev_size.js:190"
+  ]
+ },
+ "Gibbeuse (lever l’après-midi)": {
+  "at": [
+   "ev_size.js:190"
+  ]
+ },
+ "Premier quartier (lever à midi)": {
+  "at": [
+   "ev_size.js:190"
+  ]
+ },
+ "Croissant (lever le matin)": {
+  "at": [
+   "ev_size.js:190"
+  ]
+ },
+ "Contour de la vraie Lune": {
+  "at": [
+   "ev_size.js:191"
+  ]
+ },
+ "Le lever": {
+  "at": [
+   "ev_size.js:195"
+  ]
+ },
+ "Au-dessus de la ville": {
+  "at": [
+   "ev_size.js:195"
+  ]
+ },
+ "En gros plan": {
+  "at": [
+   "ev_size.js:196"
+  ]
+ },
+ "Au plus haut": {
+  "at": [
+   "ev_size.js:196"
+  ]
+ },
+ "Le coucher": {
+  "at": [
+   "ev_size.js:197"
+  ]
+ },
+ "Heure locale : {0} h {1}": {
+  "at": [
+   "ev_size.js:203"
+  ],
+  "args": "hh, String(mm).padStart(2, '0')"
+ },
+ "{0} : {1}° au-dessus de l’horizon": {
+  "at": [
+   "ev_size.js:203"
+  ],
+  "args": "O.name, fr(alt, 0)"
+ },
+ "{0} : sous l’horizon": {
+  "at": [
+   "ev_size.js:203"
+  ],
+  "args": "O.name"
+ },
+ "{0} : <b>{1} km</b> de diamètre, à 384 400 km comme la Lune": {
+  "at": [
+   "ev_size.js:207"
+  ],
+  "args": "O.name, fr(Math.round(2 * O.R), 0)"
+ },
+ "Anneau d’Einstein : <b>{0}°</b>, {1} fois la largeur de la Lune · ombre : {2} minute d’arc": {
+  "at": [
+   "ev_size.js:208"
+  ],
+  "args": "fr(e, 2), fr(e / 0.518, 1), fr(2 * 2.598 * O.R / D / DEG * 60, 1)"
+ },
+ "Dans le ciel : <b>{0}°</b>, {1} fois la largeur de la Lune": {
+  "at": [
+   "ev_size.js:209"
+  ],
+  "args": "fr(ang, ang < 2 ? 2 : 1), fr(rat, rat < 3 ? 2 : 1)"
+ },
+ "anneaux : {0}°": {
+  "at": [
+   "ev_size.js:209"
+  ],
+  "args": "fr(2 * Math.atan(O.rOut / D) / DEG, 0)"
+ },
+ "Énergie reçue : <b>{0} fois</b> celle du Soleil · la Terre monterait vers {1} °C": {
+  "at": [
+   "ev_size.js:210"
+  ],
+  "args": "fr(F, F < 10 ? 1 : 0), fr(Math.round(Tc / 10) * 10, 0)"
+ },
+ "comme la pleine Lune": {
+  "at": [
+   "ev_size.js:212"
+  ]
+ },
+ "de quoi lire un gros titre": {
+  "at": [
+   "ev_size.js:212"
+  ]
+ },
+ "assez pour lire": {
+  "at": [
+   "ev_size.js:212"
+  ]
+ },
+ "un salon éclairé": {
+  "at": [
+   "ev_size.js:212"
+  ]
+ },
+ "un jour très couvert": {
+  "at": [
+   "ev_size.js:212"
+  ]
+ },
+ "Pleine : <b>{0} fois</b> la pleine Lune, environ {1} lux, {2}": {
+  "at": [
+   "ev_size.js:213"
+  ],
+  "args": "fr(b, b < 10 ? 1 : 0), fr(lux, lux < 10 ? 1 : 0), cmp"
+ },
+ "Marées : <b>{0} fois</b> celles de la Lune · un tour l’un autour de l’autre : {1}": {
+  "at": [
+   "ev_size.js:215"
+  ],
+  "args": "tide < 10 ? fr(tide, tide < 1 ? 2 : 1) : tide < 1e6 ? fr(sg(tide), 0) : TF('{0} millions', [fr(sg(tide) / 1e6, 0)]), fmtDur(P)"
+ },
+ "{0} millions": {
+  "at": [
+   "ev_size.js:215"
+  ],
+  "args": "fr(sg(tide) / 1e6, 0)"
+ },
+ "<b>la marée disloquerait la Terre</b>": {
+  "at": [
+   "ev_size.js:216"
+  ]
  },
  "Shoemaker-Levy 9 · la comète contre Jupiter": {
   "at": [
@@ -5577,7 +6002,7 @@
   ],
   "args": "nx.label"
  },
- "Simulateur · dix-sept événements · vues libres": {
+ "Simulateur · dix-huit événements · vues libres": {
   "at": [
    "page:menu"
   ]
@@ -5613,6 +6038,16 @@
   ]
  },
  "Depuis la Terre · depuis l’espace": {
+  "at": [
+   "page:menu"
+  ]
+ },
+ "La vraie taille des mondes": {
+  "at": [
+   "page:menu"
+  ]
+ },
+ "Saturne, Jupiter, Mars, une naine rouge ou un trou noir, posés à 384 400 km de la Terre, la distance de la Lune, à leur vraie taille. Avec ses anneaux, Saturne couvrirait 40° du ciel. Dix-huit astres au choix.": {
   "at": [
    "page:menu"
   ]

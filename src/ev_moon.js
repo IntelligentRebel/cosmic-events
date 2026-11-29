@@ -24,7 +24,7 @@ void main(){vec3 n=normalize(vO);float hl=fbm(n*3.+2.),cr=fbm3(n*9.);
   vec3 alb=mix(young,real,uReal);float mu=max(dot(normalize(vN),uSun),0.);vec3 col=alb*pow(mu,.7)*1.2;
   float crack=smoothstep(.3,.7,fbm(n*5.+7.+uT*.01));vec3 lava=mix(vec3(.30,.03,.01),vec3(2.4,.75,.12),crack)*uHeat;col=col*(1.-.65*uHeat)+lava;
   col=col*(1.-.35*uDay)+uSky*uDay*.75*(1.-clamp(mu*1.3,0.,1.)*.65);gl_FragColor=vec4(col,1.);}`;
-const EARTH_F = /* glsl */`precision highp float;varying vec3 vN,vO;uniform vec3 uSun;uniform float uHeat,uOcean,uOxy,uLife,uT;${NOISE}
+export const EARTH_F = /* glsl */`precision highp float;varying vec3 vN,vO;uniform vec3 uSun;uniform float uHeat,uOcean,uOxy,uLife,uT;${NOISE}
 void main(){vec3 n=normalize(vO);float mu=dot(normalize(vN),uSun);float lit=pow(max(mu,0.),.8)*smoothstep(-.05,.1,mu);
   float h=fbm(n*2.1+4.),land=smoothstep(.54,.58,h);
   vec3 rock=mix(vec3(.16,.14,.13),vec3(.34,.28,.22),fbm3(n*6.));vec3 sea=mix(vec3(.10,.16,.14),vec3(.04,.13,.36),uOxy);
@@ -35,7 +35,7 @@ void main(){vec3 n=normalize(vO);float mu=dot(normalize(vN),uSun);float lit=pow(
   float crack=smoothstep(.25,.7,fbm(n*4.+2.+uT*.008));vec3 lava=mix(vec3(.35,.04,.01),vec3(2.6,.8,.12),crack)*uHeat;col=col*(1.-.8*uHeat)+lava;
   float rim=pow(1.-max(dot(normalize(vN),normalize(cameraPosition-vO*6371.)),0.),3.);col+=mix(vec3(.5,.3,.2),vec3(.3,.5,1.),uOxy)*rim*.35*max(lit,.05)*(1.-uHeat*.5);
   gl_FragColor=vec4(col,1.);}`;
-const BALL_V = 'varying vec3 vN,vO;void main(){vO=position;vN=normalize(mat3(modelMatrix)*normal);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}';
+export const BALL_V = 'varying vec3 vN,vO;void main(){vO=position;vN=normalize(mat3(modelMatrix)*normal);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}';
 
 export function start() {
   const LAT = 30 * Math.PI / 180, Z = new THREE.Vector3(0, 1, 0), N = new THREE.Vector3(0, 0, -1), EAST = new THREE.Vector3(1, 0, 0), POLE = Z.clone().multiplyScalar(Math.sin(LAT)).addScaledVector(N, Math.cos(LAT)), Q0 = Z.clone().multiplyScalar(Math.cos(LAT)).addScaledVector(N, -Math.sin(LAT));

@@ -1,7 +1,7 @@
 <p align="center"><img src="docs/screenshots/01_menu.jpg" alt="Cosmic Events" width="100%"></p>
 
 <h1 align="center">Cosmic Events</h1>
-<p align="center"><b>Seventeen cosmic events you can walk into.</b><br>
+<p align="center"><b>Eighteen cosmic events you can walk into.</b><br>
 Collisions, collapses and ends of worlds, simulated in 3D in your browser, from a single file.</p>
 
 <p align="center"><a href="https://intelligentrebel.github.io/cosmic-events/"><b>▶ Open it in your browser</b></a> · <a href="README.fr.md">Version française</a></p>
@@ -14,11 +14,12 @@ Each scene has a clock you can slow down ten thousand times or speed up to a hun
 
 <p align="center"><img src="docs/screenshots/02_fall.jpg" width="49%"> <img src="docs/screenshots/03_kilonova.jpg" width="49%"></p>
 
-## The seventeen events
+## The eighteen events
 
 | When | Event | What you see |
 |---|---|---|
 | 4.5 billion years ago | **Theia, the birth of the Moon** | A Mars-sized planet hits the proto-Earth; the Earth melts, a debris disc forms, the Moon assembles and recedes, up to today. |
+| Today, with a twist | **In place of the Moon** | Saturn, Jupiter, Mars, a red dwarf or a black hole placed 384,400 km from the Earth, where the Moon is, at its true size, rising over a city. With its rings, Saturn would cover 40° of the sky. Eighteen bodies to choose from, with their brightness, tides and orbital period computed. |
 | From 4.5 billion years ago to today | **The young Moon** | Just after the impact the Moon is fifteen times closer: a huge glowing disc over an Earth that spins in five hours. Tides push it away and lengthen the day, epoch by epoch. |
 | 66 million years ago | **Last morning of the Cretaceous** | The Chicxulub impact at the distance you choose: fireball, earthquake, ejecta rain, blast wave, tsunami. |
 | 1945 to 1962 | **A nuclear explosion, at the distance you choose** | Pick the yield (1 kiloton to 100 megatons) and where you stand: flash, heat, then the blast wave, from the published scaling laws. A small town around you and a city around ground zero take the damage building by building: windows, roofs, walls, trees. The 1953 Annie test houses, Hiroshima, Tsar Bomba, and Starfish Prime, detonated in space above the Pacific. |
@@ -46,7 +47,7 @@ Each scene has a clock you can slow down ten thousand times or speed up to a hun
 - **Points of interest**: a “Center on…” list in every scene (the comet, the impact site, a planet…) and arrows at the edge of the screen that show where they are; one tick hides them.
 - **Time under control**: keys 1 to 9, a slider, and an automatic tempo that slows down at the key moments. A list of moments jumps straight to them.
 - **Honest about what is known**: each scene says what is measured or computed (trajectories, timings, orders of magnitude, the bending of light around the black holes) and what is an artistic rendering. Key figures come from published sources, listed below.
-- **One file, offline**: the whole simulator is a single HTML file of about 3.7 MB, with no server, no account and no network access. Almost everything is procedural: the only image files are NASA's maps of Mars and Phobos and a NASA photograph of the Moon.
+- **One file, offline**: the whole simulator is a single HTML file of about 4.7 MB, with no server, no account and no network access. Almost everything is procedural: the only image files are NASA maps of a few planets and moons and NASA photographs of the Earth and the Moon.
 - **11 languages**: English, 简体中文, Deutsch, Español, Português, Русский, Français, 日本語, 한국어, Italiano, Polski. It follows your browser's language (English otherwise); you can change it from the menu.
 
 ## Use it
@@ -77,6 +78,7 @@ The source is written in French (variables, comments, texts). Every displayed te
 - Phobos: Black & Mittal 2015, [summary](https://www.sciencedaily.com/releases/2015/11/151124143506.htm); maps of Mars and Phobos: [NASA 3D Resources](https://github.com/nasa/NASA-3D-Resources)
 - Nuclear explosion: scaling laws of Glasstone & Dolan, *The Effects of Nuclear Weapons* (1977), as summarised in Carey Sublette's Nuclear Weapons FAQ, section 5; the two test houses of [Upshot-Knothole Annie](https://en.wikipedia.org/wiki/Upshot-Knothole_Annie) (1953); [Starfish Prime](https://en.wikipedia.org/wiki/Starfish_Prime)
 - DART: [Thomas et al. 2023](https://doi.org/10.1038/s41586-023-05805-2) (period change), Cheng et al. 2023 (momentum transfer), Dotto et al. 2024 (LICIACube)
+- In place of the Moon: sizes and masses from the [NASA planetary fact sheets](https://nssdc.gsfc.nasa.gov/planetary/factsheet/); Proxima Centauri, Sirius B and Luhman 16 B from their published radii, temperatures and luminosities (summarised on Wikipedia); maps of Jupiter, Neptune, Io, Europa, Ganymede, Pluto and Charon and a photograph of the Earth from [NASA 3D Resources](https://github.com/nasa/NASA-3D-Resources)
 - The young Moon: lunar laser ranging (3.8 cm per year), tidal rhythmites (Williams 2000 for 620 million years ago; a 3.2-billion-year-old deposit for the 13-hour day); the Moon photograph comes from [NASA 3D Resources](https://github.com/nasa/NASA-3D-Resources)
 - The two black-hole flyby scenes are fiction: no published source describes them. The starting points are chosen, the rest is a Newtonian N-body integration (`src/nbody.js`)
 - The Sun: [Schröder & Smith 2008](https://arxiv.org/abs/0801.4031)
